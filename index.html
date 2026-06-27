@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>我的 Hot 100 训练台</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./data.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header class="app-header" id="appHeader">
+    <div class="shell header-shell">
+      <div class="brand-row">
+        <div class="brand-block">
+          <div class="brand-mark" aria-hidden="true">100</div>
+          <div class="owner-panel">
+            <label class="field-label" for="ownerName">刷题人</label>
+            <input id="ownerName" class="owner-input" type="text" maxlength="18" placeholder="我的">
+          </div>
+        </div>
+        <div class="header-actions" aria-label="进度操作">
+          <button id="exportBtn" class="button secondary" type="button">导出</button>
+          <button id="importBtn" class="button secondary" type="button">导入</button>
+          <button id="resetBtn" class="button danger" type="button">清空</button>
+          <button id="headerToggle" class="button header-toggle" type="button" aria-expanded="true">收起</button>
+          <input id="importFile" type="file" accept="application/json,.json" hidden>
+        </div>
+      </div>
+
+      <div class="title-grid">
+        <div class="title-copy">
+          <p class="eyebrow">LeetCode Hot 100</p>
+          <h1 id="pageTitle">我的 Hot 100 训练台</h1>
+          <p class="title-subtitle">按专题推进，按真实完成日期安排复习。</p>
+        </div>
+        <div class="total-progress" aria-live="polite">
+          <div class="total-number" id="totalChecks">0/500</div>
+          <div class="progress-track" aria-hidden="true">
+            <span id="totalProgress"></span>
+          </div>
+          <div class="progress-caption" id="startedProblems">0/100 题已开始</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="metrics" aria-label="刷题概览">
+      <article class="metric-card accent-card">
+        <span class="metric-label">今日到期</span>
+        <strong id="dueCount">0</strong>
+      </article>
+      <article class="metric-card">
+        <span class="metric-label">五轮完成</span>
+        <strong id="completeCount">0</strong>
+      </article>
+      <article class="metric-card">
+        <span class="metric-label">收藏重点</span>
+        <strong id="starredCount">0</strong>
+      </article>
+      <article class="metric-card">
+        <span class="metric-label">学习天数</span>
+        <strong id="studyDays">0</strong>
+      </article>
+    </section>
+
+    <section class="today-panel" aria-labelledby="todayTitle">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Today</p>
+          <h2 id="todayTitle">今日计划</h2>
+        </div>
+        <span id="todayDate" class="date-pill"></span>
+      </div>
+      <div class="plan-grid" id="todayPlan"></div>
+    </section>
+
+    <section class="toolbar" aria-label="题目筛选">
+      <div class="search-wrap">
+        <label class="field-label" for="searchInput">搜索</label>
+        <input id="searchInput" type="search" placeholder="题号 / 中文 / 英文 / 专题">
+      </div>
+      <div>
+        <label class="field-label" for="defaultDate">默认做题日期</label>
+        <input id="defaultDate" type="date">
+      </div>
+      <div>
+        <label class="field-label" for="topicFilter">专题</label>
+        <select id="topicFilter"></select>
+      </div>
+      <div>
+        <label class="field-label" for="statusFilter">进度</label>
+        <select id="statusFilter">
+          <option value="all">全部</option>
+          <option value="due">今日到期</option>
+          <option value="not-started">未开始</option>
+          <option value="active">进行中</option>
+          <option value="complete">五轮完成</option>
+          <option value="starred">收藏</option>
+        </select>
+      </div>
+      <div>
+        <label class="field-label" for="difficultyFilter">难度</label>
+        <select id="difficultyFilter">
+          <option value="all">全部</option>
+          <option value="Easy">简单</option>
+          <option value="Medium">中等</option>
+          <option value="Hard">困难</option>
+        </select>
+      </div>
+    </section>
+
+    <div id="problemList" class="problem-list"></div>
+    <div id="emptyState" class="empty-state" hidden>没有符合条件的题目</div>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
